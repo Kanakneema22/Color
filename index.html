@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Color-Gradient</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <header>🎨 Gradient Generator</header>
+    <main>
+      <section>
+        <div class="buttons">
+          <button id="myButton">#9A477A</button>
+          <button id="myButton1">#7B3977</button>
+        </div>
+
+        <h2>Copy your gradient code</h2>
+        <div class="copyCode">
+          background-image: linear-gradient(to right, #9A477A, #7B3977);
+        </div>
+      </section>
+    </main>
+    <footer>Made with ❤️ by You</footer>
+
+    <script>
+      let btn1 = document.getElementById("myButton");
+      let btn2 = document.getElementById("myButton1");
+      let copyDiv = document.querySelector(".copyCode");
+      let rgb1 = "#9A477A";
+      let rgb2 = "#7B3977";
+
+      const hexValues = () => {
+        let myHexValues = "0123456789abcdef";
+        let colors = "#";
+        for (let i = 1; i <= 6; i++) {
+          colors = colors + myHexValues[Math.floor(Math.random() * 16)];
+        }
+        return colors;
+      };
+
+      const handleButton1 = () => {
+        rgb1 = hexValues();
+        btn1.innerText = rgb1;
+        document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+        copyDiv.innerText = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2})`;
+      };
+
+      const handleButton2 = () => {
+        rgb2 = hexValues();
+        btn2.innerText = rgb2;
+        document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+        copyDiv.innerText = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2})`;
+      };
+
+      btn1.addEventListener("click", handleButton1);
+      btn2.addEventListener("click", handleButton2);
+
+      copyDiv.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(copyDiv.innerText);
+          copyDiv.innerText = "Copied ✅";
+        } else {
+          // fallback
+          const textarea = document.createElement("textarea");
+          textarea.value = copyDiv.innerText;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          alert("Copied (fallback) ✅");
+        }
+      });
+    </script>
+  </body>
+</html>
